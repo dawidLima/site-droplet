@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Droplet - Início</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="body-bg" onload="carregarInicio()">
+  <div class="app-container">
+    <header class="topbar">
+      <div class="logo">
+        <span class="logo-icon">💧</span>
+        <h1>Droplet</h1>
+      </div>
+
+      <div class="topbar-right">
+        <span class="welcome-user" id="nomeHeader">Olá, usuário</span>
+        <button class="btn-outline" type="button" onclick="logout()">Sair</button>
+        <div class="avatar" id="avatarUsuario">U</div>
+      </div>
+    </header>
+
+    <main class="home-grid">
+      <section class="left-column">
+        <div class="card info-card">
+          <div class="card-header-simple">
+            <h3>Perfil</h3>
+            <button class="btn-outline" type="button" onclick="abrirModalPerfil()">Editar</button>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-mini-card">
+              <span class="mini-label">Nome</span>
+              <strong id="nomeUsuario">Usuário</strong>
+            </div>
+
+            <div class="info-mini-card">
+              <span class="mini-label">Peso</span>
+              <strong id="pesoUsuario">0 kg</strong>
+            </div>
+
+            <div class="info-mini-card">
+              <span class="mini-label">Altura</span>
+              <strong id="alturaUsuario">0.00 m</strong>
+            </div>
+
+            <div class="info-mini-card">
+              <span class="mini-label">Meta diária</span>
+              <strong id="metaDiariaTopo">0 ml</strong>
+            </div>
+          </div>
+
+          <p class="daily-goal-text">
+            A meta é calculada com base no peso. Você pode editar quando quiser.
+          </p>
+        </div>
+
+        <div class="card consumo-card">
+          <h2>Consumo de Hoje</h2>
+
+          <div class="consumo-main-line">
+            <span class="consumo-valor" id="consumoHojeTexto">0ml</span>
+            <span class="consumo-meta">de <strong id="metaHojeTexto">0ml</strong></span>
+          </div>
+
+          <div class="progress-bar">
+            <div class="progress-fill" id="barraProgresso"></div>
+          </div>
+
+          <p class="meta-ok">Meta diária: <span id="metaDiariaLabel">0ml</span></p>
+
+          <div class="actions-row">
+            <button class="btn-light" type="button" onclick="adicionarConsumo(100)">+100ml</button>
+            <button class="btn-light" type="button" onclick="adicionarConsumo(200)">+200ml</button>
+            <button class="btn-light danger-soft" type="button" onclick="removerConsumoRapido(100)">-100ml</button>
+            <button class="btn-primary" type="button" onclick="adicionarConsumoPersonalizado()">Anotar consumo</button>
+            <button class="btn-reset" type="button" onclick="resetarConsumo()">Resetar</button>
+          </div>
+        </div>
+
+        <div class="card historico-card">
+          <div class="card-header-row">
+            <h2>Histórico de Consumo</h2>
+            <a href="historico.html">Ver histórico</a>
+          </div>
+
+          <div id="listaHistoricoHoje" class="lista-historico"></div>
+        </div>
+      </section>
+
+      <section class="right-column">
+        <div class="card image-card">
+          <div class="scene-area simple-scene">
+            <div class="water-rect-home">
+              <div class="water-rect-fill" id="aguaGarrafa"></div>
+            </div>
+
+            <div class="scale-marks side-marks">
+              <span id="mark100">100%</span>
+              <span id="mark75">75%</span>
+              <span id="mark50">50%</span>
+              <span id="mark25">25%</span>
+              <span id="mark0">0%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay hidden" id="modalPerfil">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Editar perfil</h3>
+        <button class="icon-button" type="button" onclick="fecharModalPerfil()">✖</button>
+      </div>
+
+      <div class="modal-body">
+        <label for="inputNome">Nome</label>
+        <input type="text" id="inputNome" />
+
+        <label for="inputPeso">Peso (kg)</label>
+        <input type="number" id="inputPeso" />
+
+        <label for="inputAltura">Altura (m)</label>
+        <input type="number" step="0.01" id="inputAltura" />
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-light" type="button" onclick="fecharModalPerfil()">Cancelar</button>
+        <button class="btn-primary" type="button" onclick="salvarPerfil()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
